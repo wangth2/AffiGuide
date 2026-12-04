@@ -2,7 +2,7 @@
 
 **AffiGuide** is an affinity-guided diffusion framework for antibody CDR sequence–structure co-design. It combines a DiffAb generator with two pretrained binding-property predictors: the Helixon binding-ddG predictor (**D**) and GearBind (**G**).
 
-![Overview of AffiGuide and D/G consensus guidance](assets/overview.png)
+![Overview of AffiGuide and D/G consensus guidance](assets/overview.svg)
 
 The default method is **DG50 + K20 + Hydro**: scheduled D/G consensus guidance, multiple-candidate selection and a hydropathy-aware sequence prior. Run it through the original `design_pdb.py` or `design_testset.py` entry point. The updated configuration supports selecting any of the six CDRs, with **CDR-H3** selected by default; earlier configurations remain available through `--config`.
 
