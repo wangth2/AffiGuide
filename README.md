@@ -4,7 +4,7 @@
 
 ![Overview of AffiGuide and D/G consensus guidance](assets/overview.png)
 
-The default method is **DG50 + K20 + Hydro**: scheduled D/G consensus guidance, multiple-candidate selection and a hydropathy-aware sequence prior. Run it through the original `design_pdb.py` or `design_testset.py` entry point. The supplied updated configuration supports **CDR-H3**; earlier configurations remain available through `--config`.
+The default method is **DG50 + K20 + Hydro**: scheduled D/G consensus guidance, multiple-candidate selection and a hydropathy-aware sequence prior. Run it through the original `design_pdb.py` or `design_testset.py` entry point. The updated configuration supports selecting any of the six CDRs, with **CDR-H3** selected by default; earlier configurations remain available through `--config`.
 
 [Installation](#installation) · [Model weights](#model-weights) · [Quick start](#quick-start) · [Default method](#default-method) · [Optional settings](#optional-settings) · [GPU and parallel execution](#gpu-and-parallel-execution)
 
@@ -70,7 +70,9 @@ This uses **DG50 + K20 + Hydro on CDR-H3**, with one worker. Replace `input.pdb`
 
 Use `--num-samples N` to request N complete designs per selected CDR and `--device cuda:0` to select a CUDA-visible device. If `--num-samples` is omitted, the default YAML requests **100 designs**.
 
-Outputs are written under `results/` by default. Each updated-method design includes a designed PDB, posterior data, the effective configuration and a resumable checkpoint. `EFFECTIVE_CONFIG.json` records the settings and time schedule used. To continue an interrupted run, repeat its method/input/seed arguments and add `--resume`.
+Use `--cdr H1`, `H2`, `H3`, `L1`, `L2` or `L3` to select a CDR. Multiple names request separate single-CDR designs; the selected CDRs must be present in the input complex.
+
+Outputs are written under `results/` by default. Each updated-method design includes a designed PDB, posterior data, the effective configuration and a resumable checkpoint. `EFFECTIVE_CONFIG.json` records the settings and time schedule used. To continue an interrupted run, use the same code version and configuration, repeat its method/input/seed arguments and add `--resume`.
 
 Normal single-worker runs show sampling progress and a final `Output: /path/to/results` line. Routine status details are saved in `log.txt`; warnings and errors remain visible. Environment and weight verification reports are printed only when you explicitly run their diagnostic scripts.
 

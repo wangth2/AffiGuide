@@ -37,14 +37,13 @@ guidance:
   hard_calibration: configs/calibration/hard.json
   numerical_policy: configs/calibration/numerical_policy.json
   calibration_by_cdr:
-    H1: null
-    H2: null
+    H1: configs/calibration/H3.json
+    H2: configs/calibration/H3.json
     H3: configs/calibration/H3.json
-    L1: null
-    L2: null
-    L3: null
-  calibration_scope: latest_table1_cdr_specific; missing non-H3 files must be imported
-    from completed production receipts
+    L1: configs/calibration/H3.json
+    L2: configs/calibration/H3.json
+    L3: configs/calibration/H3.json
+  calibration_scope: shared_hcdr3_derived_scales_for_all_six_cdrs
 scorers:
   D:
     checkpoint: ./diffab/tools/ddg/data/model.pt
