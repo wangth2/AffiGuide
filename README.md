@@ -8,6 +8,12 @@ The default method is **DG50 + K20 + Hydro**: scheduled D/G consensus guidance, 
 
 [Installation](#installation) · [Model weights](#model-weights) · [Quick start](#quick-start) · [Default method](#default-method) · [Optional settings](#optional-settings) · [GPU and parallel execution](#gpu-and-parallel-execution)
 
+## Code versions and data availability
+
+- [AffiGuide v2.0.0](https://github.com/wangth2/AffiGuide/releases/tag/v2.0.0): updated implementation with cross-predictor gradient consensus and multi-candidate selection.
+- [Legacy version](https://github.com/wangth2/AffiGuide/releases/tag/legacy-20261022): earlier single-predictor implementation.
+- [Zenodo](https://zenodo.org/records/24808897): supporting data and analysis scripts.
+
 ## Installation
 
 Use **Linux x86_64**, Conda and an NVIDIA GPU compatible with the bundled runtime. The default backend includes kernels for compute capabilities **8.0, 8.6 and 8.9**; see [GPU and parallel execution](#gpu-and-parallel-execution).
