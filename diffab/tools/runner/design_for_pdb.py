@@ -607,11 +607,52 @@ def _guided_cli_options(args, value):
     return normalize_guidance(guidance)
 
 
+def _identity_has_non_string_keys(value):
+    if isinstance(value, dict):
+        return (any(not isinstance(key, str) for key in value)
+                or any(_identity_has_non_string_keys(item) for item in value.values()))
+    if isinstance(value, (list, tuple)):
+        return any(_identity_has_non_string_keys(item) for item in value)
+    return False
+
+
+def _encode_identity_tree(value):
+    """Encode container and key types without reserving user-visible sentinel keys."""
+    if isinstance(value, dict):
+        entries = [[_encode_identity_tree(key), _encode_identity_tree(item)]
+                   for key, item in value.items()]
+        entries.sort(key=lambda entry: json.dumps(entry[0], separators=(',', ':'),
+                                                 allow_nan=False))
+        return ['dict', entries]
+    if isinstance(value, list):
+        return ['list', [_encode_identity_tree(item) for item in value]]
+    if isinstance(value, tuple):
+        return ['tuple', [_encode_identity_tree(item) for item in value]]
+    if value is None:
+        return ['none', None]
+    if isinstance(value, bool):
+        return ['bool', value]
+    if isinstance(value, int):
+        return ['int', value]
+    if isinstance(value, float):
+        return ['float', value]
+    if isinstance(value, str):
+        return ['str', value]
+    raise TypeError('Unsupported input identity key type: ' + type(value).__name__)
+
+
 def _prepared_structure_identity(structure):
-    """Hash dataset values without serialization-specific tensor storage IDs."""
-    encoded = json.dumps(serialize_data(structure), sort_keys=True,
+    """Hash dataset values, including SAbDab's tuple-keyed residue maps."""
+    value = serialize_data(structure)
+    prefix = b'AFFIGUIDE_DATASET_INPUT_V1\n'
+    if _identity_has_non_string_keys(value):
+        # A separate domain prevents typed encodings from colliding with plain
+        # JSON inputs. String-keyed inputs retain their existing V1 identities.
+        value = _encode_identity_tree(value)
+        prefix = b'AFFIGUIDE_DATASET_INPUT_V2\n'
+    encoded = json.dumps(value, sort_keys=True,
                          separators=(',', ':'), allow_nan=False).encode()
-    return hashlib.sha256(b'AFFIGUIDE_DATASET_INPUT_V1\n' + encoded).hexdigest()
+    return hashlib.sha256(prefix + encoded).hexdigest()
 
 
 def _design_guided(args, config, prepared_structure=None):

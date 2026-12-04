@@ -10,9 +10,9 @@ The default method is **DG50 + K20 + Hydro**: scheduled D/G consensus guidance, 
 
 ## Code versions and data availability
 
-- [AffiGuide v2.0.0](https://github.com/wangth2/AffiGuide/releases/tag/v2.0.0): updated implementation with cross-predictor gradient consensus and multi-candidate selection.
+- [AffiGuide v1.0.0](https://github.com/wangth2/AffiGuide/releases/tag/v1.0.0): implementation of AffiGuide with cross-predictor gradient consensus and multi-candidate selection.
 - [Legacy version](https://github.com/wangth2/AffiGuide/releases/tag/legacy-20261022): earlier single-predictor implementation.
-- [Zenodo](https://zenodo.org/records/24808897): supporting data and analysis scripts.
+- [Zenodo](https://doi.org/10.5281/zenodo.24808897): supporting data and analysis scripts.
 
 ## Installation
 
